@@ -26,7 +26,7 @@ val rot : Float = -180f
 val deg : Float = -270f
 
 fun Int.inverse() : Float = 1f / this
-fun Float.maxScale(i : Int, n : Int) : Float = 1f / this
+fun Float.maxScale(i : Int, n : Int) : Float = Math.max(0f, this - i * n.inverse())
 fun Float.divideScale(i : Int, n : Int) : Float = Math.min(n.inverse(), maxScale(i, n)) * n
 
 fun Canvas.drawXY(x : Float,y : Float, cb : () -> Unit) {
@@ -42,14 +42,19 @@ fun Canvas.drawLineRotIntoArc(scale : Float, w : Float, h : Float, paint : Paint
         scale.divideScale(it, parts)
     }
     drawXY(w / 2 + (w / 2) * dsc(5), h / 2) {
-        drawXY(-size, -h * 0.5f * (1 - dsc(2))) {
-            rotate(deg * dsc(3))
-            drawLine(0f, 0f, 0f, -size, paint)
+        drawXY(0f, 0f) {
+            rotate(rot * dsc(4))
+            drawXY(-size, -h * 0.5f * (1 - dsc(2))) {
+                rotate(deg * dsc(3))
+                drawLine(0f, 0f, 0f, -size, paint)
+            }
         }
         for (j in 0..1) {
-            drawXY(-size + size * j, 0f) {
+            drawXY(0f, 0f) {
                 rotate(rot * dsc(4) * (1 - j))
-                drawArc(RectF(0f, -size / 2, size, size / 2), 180f, 180f * dsc(j), false, paint)
+                drawXY(-size + size * j, 0f) {
+                    drawArc(RectF(0f, -size / 2, size, size / 2), 180f, 180f * dsc(j), false, paint)
+                }
             }
         }
     }
