@@ -215,4 +215,12 @@ class LineDownJoinParallelView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineDownJoinParallelView {
+            val view : LineDownJoinParallelView = LineDownJoinParallelView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
