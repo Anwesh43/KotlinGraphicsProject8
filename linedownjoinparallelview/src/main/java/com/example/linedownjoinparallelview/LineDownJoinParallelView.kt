@@ -48,7 +48,7 @@ fun Canvas.drawLineDownJoinParallel(scale : Float, w : Float, h : Float, paint :
             drawLine(0f, 0f, 0f, -size, paint)
         }
         drawArc(RectF(0f, -size, 2 * size, size), 180f, 90f * dsc(1), false, paint)
-        drawXY(0f, -size) {
+        drawXY(size, -size) {
             drawLine(0f, 0f, 0f, size * dsc(2), paint)
         }
     }
