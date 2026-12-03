@@ -210,4 +210,12 @@ class LineHalfArcCapView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineHalfArcCapView {
+            val view : LineHalfArcCapView = LineHalfArcCapView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
