@@ -12,13 +12,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.kotlingraphicsproject8.ui.theme.KotlinGraphicsProject8Theme
-import com.example.linedownjoinparallelview.LineDownJoinParallelView
+import com.example.linecaphalfarcview.LineHalfArcCapView
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        LineDownJoinParallelView.create(this)
+        LineHalfArcCapView.create(this)
     }
 }
 
