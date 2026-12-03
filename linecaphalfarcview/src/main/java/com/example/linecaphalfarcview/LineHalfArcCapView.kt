@@ -185,4 +185,27 @@ class LineHalfArcCapView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : LineHalfArcCapView) {
+
+        private val animator : Animator = Animator(view)
+        private val lhac : LineHalfArcCap = LineHalfArcCap(0)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            lhac.draw(canvas, paint)
+            animator.animate {
+                lhac.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            lhac.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
