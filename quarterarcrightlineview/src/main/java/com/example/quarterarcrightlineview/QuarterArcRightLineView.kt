@@ -42,7 +42,7 @@ fun Canvas.drawQuarterArcRightLine(scale : Float, w : Float, h : Float, paint : 
     }
     drawXY(w / 2 - (w / 2) * dsc(5), h / 2) {
         for (j in 0..1) {
-            drawXY(-size + size * j, 0f) {
+            drawXY(-size + size * j, -h * 0.5f * (1 - dsc(j))) {
                 rotate(rot * (1 + j) * dsc(2 + j))
                 drawLine(0f, 0f, 0f, -size, paint)
             }
