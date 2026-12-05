@@ -212,4 +212,12 @@ class QuarterArcRightLineView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) :QuarterArcRightLineView {
+            val view : QuarterArcRightLineView = QuarterArcRightLineView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
