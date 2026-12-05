@@ -52,6 +52,9 @@
             <option value="$PROJECT_DIR$/linebentrotarcview" />
             <option value="$PROJECT_DIR$/linebentsidesweepview" />
             <option value="$PROJECT_DIR$/linebiconcarcview" />
+            <option value="$PROJECT_DIR$/linecaphalfarcview" />
+            <option value="$PROJECT_DIR$/lineclosearcrightview" />
+            <option value="$PROJECT_DIR$/linedownjoinparallelview" />
             <option value="$PROJECT_DIR$/linedropbentrightview" />
             <option value="$PROJECT_DIR$/lineenclosebentarcview" />
             <option value="$PROJECT_DIR$/lineenclosesidearcview" />
@@ -67,6 +70,7 @@
             <option value="$PROJECT_DIR$/linequartupdropview" />
             <option value="$PROJECT_DIR$/linerightarcdownview" />
             <option value="$PROJECT_DIR$/linerightrotarcview" />
+            <option value="$PROJECT_DIR$/linerotintoarcview" />
             <option value="$PROJECT_DIR$/linesemiarcrightview" />
             <option value="$PROJECT_DIR$/lineshooterrotdownview" />
             <option value="$PROJECT_DIR$/linesixtymissarcview" />
@@ -81,6 +85,7 @@
             <option value="$PROJECT_DIR$/midbentlinearcview" />
             <option value="$PROJECT_DIR$/midbiarclineview" />
             <option value="$PROJECT_DIR$/midvertarclineview" />
+            <option value="$PROJECT_DIR$/quarterarcrightlineview" />
             <option value="$PROJECT_DIR$/rightdroplinearcview" />
             <option value="$PROJECT_DIR$/rightenclosearcrightview" />
             <option value="$PROJECT_DIR$/rightlineencloserotview" />
