@@ -47,7 +47,7 @@ fun Canvas.drawBiLineHalfArc(scale : Float, w : Float, h : Float, paint : Paint)
                 drawLine(0f, 0f, size * (1f - 2 * j), 0f, paint)
             }
         }
-        drawArc(RectF(-size, -size, size, size), 180f + rot * dsc(3), 180f - 2 * rot * dsc(3), false, paint)
+        drawArc(RectF(-size, -size, size, size), 180f + rot * dsc(3), 180f * dsc(2) - 2 * rot * dsc(3), false, paint)
     }
 }
 
