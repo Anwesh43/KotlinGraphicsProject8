@@ -212,4 +212,12 @@ class LineParallelArcJoinView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineParallelArcJoinView {
+            val view : LineParallelArcJoinView = LineParallelArcJoinView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
