@@ -215,4 +215,12 @@ class DropLineArcCutView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : DropLineArcCutView {
+            val view : DropLineArcCutView = DropLineArcCutView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
