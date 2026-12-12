@@ -190,4 +190,27 @@ class DropLineArcCutView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : DropLineArcCutView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val dlac : DropLineArcCut = DropLineArcCut(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            dlac.draw(canvas, paint)
+            animator.animate {
+                dlac.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            dlac.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
