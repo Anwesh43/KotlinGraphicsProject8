@@ -213,4 +213,12 @@ class LineUpBentArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineUpBentArcView {
+            val view : LineUpBentArcView = LineUpBentArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
