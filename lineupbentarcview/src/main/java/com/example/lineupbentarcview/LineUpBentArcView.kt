@@ -188,4 +188,27 @@ class LineUpBentArcView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : LineUpBentArcView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val luba : LineUpBentArc = LineUpBentArc(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            luba.draw(canvas, paint)
+            animator.animate {
+                luba.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            luba.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
