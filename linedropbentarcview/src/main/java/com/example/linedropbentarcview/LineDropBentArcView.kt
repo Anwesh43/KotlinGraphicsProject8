@@ -215,4 +215,12 @@ class LineDropBentArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity: Activity) : LineDropBentArcView {
+            val view : LineDropBentArcView = LineDropBentArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
