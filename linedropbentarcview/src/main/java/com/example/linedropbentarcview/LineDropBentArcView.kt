@@ -190,4 +190,27 @@ class LineDropBentArcView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : LineDropBentArcView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val ldba : LineDropBentArc = LineDropBentArc(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            ldba.draw(canvas, paint)
+            animator.animate {
+                ldba.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            ldba.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
