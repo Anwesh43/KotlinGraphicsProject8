@@ -213,4 +213,12 @@ class LineSemiHalfArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineSemiHalfArcView {
+            val view : LineSemiHalfArcView = LineSemiHalfArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
