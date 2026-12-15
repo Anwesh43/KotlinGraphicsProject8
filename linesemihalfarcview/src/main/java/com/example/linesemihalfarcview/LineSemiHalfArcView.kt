@@ -45,7 +45,7 @@ fun Canvas.drawLineSemiHalfArc(scale : Float, w : Float, h : Float, paint : Pain
             rotate(rot * dsc(2))
             drawLine(0f, 0f, 0f, -size * dsc(0), paint)
             drawXY(0f, -size) {
-                drawArc(RectF(-size / 2, -2 * size, size / 2, 0f), -90f * dsc(1), 180f * dsc(1), false, paint)
+                drawArc(RectF(-size / 2, -size, size / 2, 0f), 90f -90f * dsc(1), 180f * dsc(1), false, paint)
             }
         }
         drawArc(RectF(-size, -size, size, size), 0f, 90f * dsc(3), false, paint)
