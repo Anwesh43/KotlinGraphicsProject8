@@ -188,4 +188,27 @@ class LineSemiHalfArcView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : LineSemiHalfArcView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val lsha : LineSemiHalfArc = LineSemiHalfArc(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            lsha.draw(canvas, paint)
+            animator.animate {
+                lsha.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            lsha.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
