@@ -179,7 +179,7 @@ class SlantJoinArcView(ctx : Context) : View(ctx) {
             curr.draw(canvas, paint)
         }
 
-        fun udpate(cb : (Float) -> Unit) {
+        fun update(cb : (Float) -> Unit) {
             curr.update {
                 curr = curr.getNext(dir) {
                     dir *= -1
@@ -190,6 +190,29 @@ class SlantJoinArcView(ctx : Context) : View(ctx) {
 
         fun startUpdating(cb : () -> Unit) {
             curr.startUpdating(cb)
+        }
+    }
+
+    data class Renderer(var view : SlantJoinArcView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val sja : SlantJoinArc = SlantJoinArc(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            sja.draw(canvas, paint)
+            animator.animate {
+                sja.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            sja.startUpdating {
+                animator.start()
+            }
         }
     }
 }
