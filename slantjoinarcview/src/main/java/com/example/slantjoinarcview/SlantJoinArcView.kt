@@ -42,7 +42,7 @@ fun Canvas.drawSlantJoinArc(scale : Float, w : Float, h : Float, paint : Paint) 
         scale.divideScale(it, parts)
     }
     drawXY(w / 2, h / 2 + (h / 2 + paint.strokeWidth / 2) * dsc(5)) {
-        rotate(deg * dsc(3))
+        rotate(deg * dsc(4))
         drawXY(0f, -size) {
             drawLine(0f, 0f, size * dsc(0), size * dsc(0), paint)
         }
@@ -51,7 +51,7 @@ fun Canvas.drawSlantJoinArc(scale : Float, w : Float, h : Float, paint : Paint) 
             drawArc(RectF(0f, -size, 2 * size, size), 180f, 90f * dsc(1), false, paint)
         }
         drawXY(0f, size) {
-            drawLine(0f, 0f, 0f, -2 * size * dsc(4), paint)
+            drawLine(0f, 0f, 0f, -2 * size * dsc(3), paint)
         }
     }
 }
