@@ -217,4 +217,12 @@ class SlantJoinArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : SlantJoinArcView {
+            val view : SlantJoinArcView = SlantJoinArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
