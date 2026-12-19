@@ -186,5 +186,28 @@ class LineBentArcRightView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : LineBentArcRightView) {
+
+        private val lbar : LineBentArcRight = LineBentArcRight(0)
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            lbar.draw(canvas, paint)
+            animator.animate {
+                lbar.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            lbar.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
 
