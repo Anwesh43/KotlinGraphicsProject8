@@ -10,7 +10,6 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/altendsidelineview" />
-            <option value="$PROJECT_DIR$/altlinehalfarcview" />
             <option value="$PROJECT_DIR$/app" />
             <option value="$PROJECT_DIR$/arcconcrotdownview" />
             <option value="$PROJECT_DIR$/archalflineexpandview" />
@@ -29,36 +28,26 @@
             <option value="$PROJECT_DIR$/bibarsqrotview" />
             <option value="$PROJECT_DIR$/bicircledropaltview" />
             <option value="$PROJECT_DIR$/biendarcdownview" />
-            <option value="$PROJECT_DIR$/bilinearcholderview" />
             <option value="$PROJECT_DIR$/bilinebentjoinview" />
-            <option value="$PROJECT_DIR$/bilinehalfarcview" />
             <option value="$PROJECT_DIR$/bisectedtrilineleftview" />
             <option value="$PROJECT_DIR$/bowarrowdownleftview" />
             <option value="$PROJECT_DIR$/catchbentlinearcview" />
             <option value="$PROJECT_DIR$/closecaplinearcview" />
             <option value="$PROJECT_DIR$/downlinerotarcview" />
-            <option value="$PROJECT_DIR$/droplinearccutview" />
-            <option value="$PROJECT_DIR$/droplinearcrightview" />
             <option value="$PROJECT_DIR$/ellipencloselinerightview" />
             <option value="$PROJECT_DIR$/halfarcbentlineview" />
             <option value="$PROJECT_DIR$/halfarcdownrotview" />
             <option value="$PROJECT_DIR$/halfarcmidjoinview" />
             <option value="$PROJECT_DIR$/joinarctrirotview" />
-            <option value="$PROJECT_DIR$/leftwraparcleftview" />
             <option value="$PROJECT_DIR$/linealtbentrightview" />
             <option value="$PROJECT_DIR$/linearcjoinleftview" />
             <option value="$PROJECT_DIR$/linebentarcdownview" />
             <option value="$PROJECT_DIR$/linebentarcjoinview" />
             <option value="$PROJECT_DIR$/linebentarcrightview" />
-            <option value="$PROJECT_DIR$/linebentarctouchview" />
             <option value="$PROJECT_DIR$/linebentquartarcview" />
             <option value="$PROJECT_DIR$/linebentrotarcview" />
             <option value="$PROJECT_DIR$/linebentsidesweepview" />
             <option value="$PROJECT_DIR$/linebiconcarcview" />
-            <option value="$PROJECT_DIR$/linecaphalfarcview" />
-            <option value="$PROJECT_DIR$/lineclosearcrightview" />
-            <option value="$PROJECT_DIR$/linedownjoinparallelview" />
-            <option value="$PROJECT_DIR$/linedropbentarcview" />
             <option value="$PROJECT_DIR$/linedropbentrightview" />
             <option value="$PROJECT_DIR$/lineenclosebentarcview" />
             <option value="$PROJECT_DIR$/lineenclosesidearcview" />
@@ -67,18 +56,14 @@
             <option value="$PROJECT_DIR$/lineextendarcrotview" />
             <option value="$PROJECT_DIR$/lineextendleftarcview" />
             <option value="$PROJECT_DIR$/linefromdownarcview" />
-            <option value="$PROJECT_DIR$/linehalfarcrotview" />
             <option value="$PROJECT_DIR$/linejoinbentencloseview" />
             <option value="$PROJECT_DIR$/linemovesweepupview" />
             <option value="$PROJECT_DIR$/lineopenarcrightview" />
             <option value="$PROJECT_DIR$/lineopenbentrightview" />
-            <option value="$PROJECT_DIR$/lineparallelarcjoinview" />
             <option value="$PROJECT_DIR$/linequartupdropview" />
             <option value="$PROJECT_DIR$/linerightarcdownview" />
             <option value="$PROJECT_DIR$/linerightrotarcview" />
-            <option value="$PROJECT_DIR$/linerotintoarcview" />
             <option value="$PROJECT_DIR$/linesemiarcrightview" />
-            <option value="$PROJECT_DIR$/linesemihalfarcview" />
             <option value="$PROJECT_DIR$/lineshooterrotdownview" />
             <option value="$PROJECT_DIR$/linesixtymissarcview" />
             <option value="$PROJECT_DIR$/lineslantarcjoinview" />
@@ -88,13 +73,10 @@
             <option value="$PROJECT_DIR$/linesweepperpupview" />
             <option value="$PROJECT_DIR$/linetouchsemiarcview" />
             <option value="$PROJECT_DIR$/lineuparcleftview" />
-            <option value="$PROJECT_DIR$/lineupbentarcview" />
             <option value="$PROJECT_DIR$/lineupconcarcview" />
             <option value="$PROJECT_DIR$/midbentlinearcview" />
             <option value="$PROJECT_DIR$/midbiarclineview" />
             <option value="$PROJECT_DIR$/midvertarclineview" />
-            <option value="$PROJECT_DIR$/quarterarcrightlineview" />
-            <option value="$PROJECT_DIR$/rightdroplinearcview" />
             <option value="$PROJECT_DIR$/rightenclosearcrightview" />
             <option value="$PROJECT_DIR$/rightlineencloserotview" />
             <option value="$PROJECT_DIR$/rotlinehalfarcview" />
@@ -102,13 +84,10 @@
             <option value="$PROJECT_DIR$/semiarclinerightview" />
             <option value="$PROJECT_DIR$/semiarcrotlineview" />
             <option value="$PROJECT_DIR$/semiarcrotupview" />
-            <option value="$PROJECT_DIR$/slantjoinarcview" />
             <option value="$PROJECT_DIR$/slantlineextendrighview" />
             <option value="$PROJECT_DIR$/squprightdownview" />
             <option value="$PROJECT_DIR$/steparchalfleftview" />
             <option value="$PROJECT_DIR$/trienclosecircledownview" />
-            <option value="$PROJECT_DIR$/uplinearcrightview" />
-            <option value="$PROJECT_DIR$/uprectarcencloseview" />
           </set>
         </option>
       </GradleProjectSettings>

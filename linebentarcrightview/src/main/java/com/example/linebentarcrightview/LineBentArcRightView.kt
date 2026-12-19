@@ -16,7 +16,7 @@ val colors : Array<String> = arrayOf(
     "#C51162",
     "#00C853"
 )
-val parts : Int = 4
+val parts : Int = 5
 val scGap : Float = 0.04f / parts
 val strokeFactor : Float = 90f
 val sizeFactor : Float = 5.9f
@@ -40,13 +40,13 @@ fun Canvas.drawLineBentArcRight(scale : Float, w : Float, h : Float, paint : Pai
     val dsc : (Int) -> Float = {
         scale.divideScale(it, parts)
     }
-    drawXY(w / 2 + (w / 2) * dsc(3), h / 2) {
+    drawXY(w / 2 + (w / 2) * dsc(4), h / 2) {
         rotate(rot * dsc(2))
         drawXY(0f, 0f) {
             rotate(rot * dsc(1))
             drawLine(0f, 0f, 0f, -size * dsc(0), paint)
         }
-        drawArc(RectF(-size, -size, size, size), -90f, rot * dsc(1), false, paint)
+        drawArc(RectF(-size, -size, size, size), -90f, rot * (dsc(1) + dsc(3)), false, paint)
     }
 }
 
