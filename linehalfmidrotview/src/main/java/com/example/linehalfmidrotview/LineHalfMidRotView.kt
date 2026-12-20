@@ -187,4 +187,27 @@ class LineHalfMidRotView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : LineHalfMidRotView) {
+
+        private val animator : Animator = Animator(view)
+        private val lhmr : LineHalfMidRot = LineHalfMidRot(0)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            lhmr.draw(canvas, paint)
+            animator.animate {
+                lhmr.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            lhmr.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
