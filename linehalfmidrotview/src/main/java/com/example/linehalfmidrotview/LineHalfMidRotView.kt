@@ -210,4 +210,12 @@ class LineHalfMidRotView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineHalfMidRotView {
+            val view : LineHalfMidRotView = LineHalfMidRotView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
