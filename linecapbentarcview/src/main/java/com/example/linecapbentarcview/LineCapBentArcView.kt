@@ -210,4 +210,12 @@ class LineCapBentArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineCapBentArcView {
+            val view : LineCapBentArcView = LineCapBentArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
