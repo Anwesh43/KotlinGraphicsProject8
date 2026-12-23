@@ -185,4 +185,27 @@ class LineCapBentArcView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view: LineCapBentArcView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val lcba : LineCapBentArc = LineCapBentArc(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            lcba.draw(canvas, paint)
+            animator.animate {
+                lcba.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            lcba.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
