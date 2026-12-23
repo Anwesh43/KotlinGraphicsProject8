@@ -88,7 +88,7 @@ class LineCapBentArcView(ctx : Context) : View(ctx) {
             }
         }
 
-        fun startUdpating(cb : () -> Unit) {
+        fun startUpdating(cb : () -> Unit) {
             if (dir === 0f) {
                 dir = 1f - 2 * prevScale
                 cb()
@@ -121,6 +121,45 @@ class LineCapBentArcView(ctx : Context) : View(ctx) {
             if (animated) {
                 animated = false
             }
+        }
+    }
+
+    data class LCBANode(var i : Int = 0, val state : State = State()) {
+
+        private var next : LCBANode? = null
+        private var prev : LCBANode? = null
+
+        init {
+            addNeighbor()
+        }
+
+        fun addNeighbor() {
+            next = LCBANode(i + 1)
+            next?.prev = this
+        }
+
+        fun draw(canvas : Canvas, paint : Paint) {
+            canvas.drawLCBANode(i, state.scale, paint)
+        }
+
+        fun update(cb : (Float) -> Unit) {
+            state.update(cb)
+        }
+
+        fun startUpdating(cb : () -> Unit) {
+            state.startUpdating(cb)
+        }
+
+        fun getNext(dir : Int, cb : () -> Unit) : LCBANode {
+            var curr : LCBANode? = prev
+            if (dir === 1) {
+                curr = next
+            }
+            if (curr  != null) {
+                return curr
+            }
+            cb()
+            return this
         }
     }
 }
