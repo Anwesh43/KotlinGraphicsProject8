@@ -214,4 +214,12 @@ class ParallelLineUpArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : ParallelLineUpArcView {
+            val view : ParallelLineUpArcView = ParallelLineUpArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
