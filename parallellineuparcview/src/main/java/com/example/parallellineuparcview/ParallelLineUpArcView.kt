@@ -16,8 +16,8 @@ val colors: Array<String> = arrayOf(
     "#C51162",
     "#00C853"
 )
-val parts : Int = 5
-val scGap : Float = 0.04f / parts
+val parts : Int = 6
+val scGap : Float = 0.05f / parts
 val strokeFactor : Float = 90f
 val sizeFactor : Float = 5.9f
 val delay : Long = 20
@@ -40,15 +40,15 @@ fun Canvas.drawParallelLineUpArc(scale : Float, w : Float, h : Float, paint : Pa
     val dsc : (Int) -> Float = {
         scale.divideScale(it, parts)
     }
-    drawXY(w / 2 + (w / 2) * dsc(4), h / 2) {
+    drawXY(w / 2 + (w / 2) * dsc(5), h / 2) {
         for (j in 0..1) {
             drawXY(size * j, -h * 0.5f * (1 - dsc(j))) {
-                rotate(rot * dsc(2) * j)
+                rotate(rot * (2 - j) * dsc(2 + j) * j)
                 drawLine(0f, 0f, 0f, -size, paint)
             }
         }
         drawXY(size, 0f) {
-            drawArc(RectF(-size, -size, size, size), -rot, rot * dsc(3), false, paint)
+            drawArc(RectF(-size, -size, size, size), -rot, rot * dsc(4), false, paint)
         }
     }
 }
