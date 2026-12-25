@@ -141,7 +141,7 @@ class HalfArcDownLineView(ctx : Context) : View(ctx) {
         }
 
         fun draw(canvas : Canvas, paint : Paint) {
-
+            canvas.drawHADLNode(i, state.scale, paint)
         }
 
         fun update(cb : (Float)  -> Unit) {
