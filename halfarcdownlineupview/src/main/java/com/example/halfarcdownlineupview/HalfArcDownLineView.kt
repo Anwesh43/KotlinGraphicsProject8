@@ -123,4 +123,42 @@ class HalfArcDownLineView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    data class HADLNode(var i : Int = 0, val state : State = State()) {
+
+        private var next : HADLNode? = null
+        private var prev : HADLNode? = null
+
+        init {
+
+        }
+
+        fun addNeighbor() {
+
+        }
+
+        fun draw(canvas : Canvas, paint : Paint) {
+
+        }
+
+        fun update(cb : (Float)  -> Unit) {
+            state.update(cb)
+        }
+
+        fun startUpdating(cb : () -> Unit) {
+            state.startUpdating(cb)
+        }
+
+        fun getNext(dir : Int, cb : () -> Unit) : HADLNode {
+            var curr : HADLNode? = prev
+            if (dir === 1) {
+                curr = next
+            }
+            if (curr != null) {
+                return curr
+            }
+            cb()
+            return this
+        }
+    }
 }
