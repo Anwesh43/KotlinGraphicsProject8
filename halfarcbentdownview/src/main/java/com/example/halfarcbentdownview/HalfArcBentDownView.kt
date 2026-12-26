@@ -24,6 +24,7 @@ val delay : Long = 20
 val backColor : Int = "#BDBDBD".toColorInt()
 val rot : Float = 45f
 val bentDeg : Float = 180f + rot
+val actualRot : Float = 90f + rot
 
 fun Int.inverse() : Float = 1f / this
 fun Float.maxScale(i : Int, n : Int) : Float = Math.max(0f, this - i * n.inverse())
@@ -42,7 +43,7 @@ fun Canvas.drawHalfArcBentDown(scale : Float, w : Float, h : Float, paint : Pain
         scale.divideScale(it, parts)
     }
     drawXY(w / 2 + (w / 2) * dsc(5), h / 2 + (h / 4) * dsc(4)) {
-        rotate(rot * dsc(3))
+        rotate(actualRot * dsc(3))
         drawArc(RectF(0f, -size / 2, size, size / 2), 180f, 180f * dsc(0), false, paint)
         drawXY(size, -h * 0.5f * (1 - dsc(1))) {
             rotate(bentDeg * dsc(2))
