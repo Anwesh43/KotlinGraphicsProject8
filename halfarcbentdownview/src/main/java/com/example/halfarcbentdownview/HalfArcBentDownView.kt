@@ -212,5 +212,13 @@ class HalfArcBentDownView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : HalfArcBentDownView {
+            val view : HalfArcBentDownView = HalfArcBentDownView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
 
