@@ -187,5 +187,28 @@ class HalfArcBentDownView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : HalfArcBentDownView) {
+
+        private val animator : Animator = Animator(view)
+        private val habd : HalfArcBentDown = HalfArcBentDown(0)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            habd.draw(canvas, paint)
+            animator.animate {
+                habd.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            habd.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
 
