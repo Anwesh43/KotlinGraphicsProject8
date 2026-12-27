@@ -164,7 +164,7 @@ class BiLineDownJoinView(ctx : Context) : View(ctx) {
         }
     }
 
-    data class HalfArcBentDown(var i : Int) {
+    data class BiLineDownJoin(var i : Int) {
 
         private var curr : BLDJNode = BLDJNode(0)
         private var dir : Int = 1
@@ -184,6 +184,29 @@ class BiLineDownJoinView(ctx : Context) : View(ctx) {
 
         fun startUpdating(cb : () -> Unit) {
             curr.startUpdating(cb)
+        }
+    }
+
+    data class Renderer(var view : BiLineDownJoinView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val bldj : BiLineDownJoin = BiLineDownJoin(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            bldj.draw(canvas, paint)
+            animator.animate {
+                bldj.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            bldj.startUpdating {
+                animator.start()
+            }
         }
     }
 }
