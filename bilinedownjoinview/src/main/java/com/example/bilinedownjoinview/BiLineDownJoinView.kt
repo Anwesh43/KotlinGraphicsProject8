@@ -43,7 +43,7 @@ fun Canvas.drawBiLineDownJoin(scale : Float, w : Float, h : Float, paint : Paint
     drawXY(w / 2, h / 2 + (h / 2) * dsc(6)) {
         for (j in 0..1) {
             drawXY(0f, h * 0.5f * (1f - 2 * j) * (1 - dsc(j))) {
-                rotate(bentDeg * (1 + j) * dsc(2 + j) + bentDeg * dsc(5))
+                rotate(bentDeg * (1 + j) * dsc(2 + j) + bentDeg * dsc(5) * j)
                 drawLine(0f, 0f, 0f, size * (1f - 2 * j), paint)
             }
         }
@@ -56,7 +56,7 @@ fun Canvas.drawBLDJNode(i : Int, scale : Float, paint : Paint) {
     val h : Float = height.toFloat()
     paint.color = colors[i].toColorInt()
     paint.strokeCap = Paint.Cap.ROUND
-    paint.strokeWidth = Math.min(w, h) / sizeFactor
+    paint.strokeWidth = Math.min(w, h) / strokeFactor
     paint.style = Paint.Style.STROKE
     drawBiLineDownJoin(scale, w, h, paint)
 }
@@ -102,6 +102,7 @@ class BiLineDownJoinView(ctx : Context) : View(ctx) {
 
         fun animate(cb : () -> Unit) {
             if (animated) {
+                cb()
                 try {
                     Thread.sleep(delay)
                     view.invalidate()
