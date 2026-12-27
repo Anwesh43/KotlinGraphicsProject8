@@ -211,4 +211,12 @@ class BiLineDownJoinView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : BiLineDownJoinView {
+            val view : BiLineDownJoinView = BiLineDownJoinView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
