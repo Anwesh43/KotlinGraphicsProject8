@@ -35,7 +35,9 @@
             <option value="$PROJECT_DIR$/closecaplinearcview" />
             <option value="$PROJECT_DIR$/downlinerotarcview" />
             <option value="$PROJECT_DIR$/ellipencloselinerightview" />
+            <option value="$PROJECT_DIR$/halfarcbentdownview" />
             <option value="$PROJECT_DIR$/halfarcbentlineview" />
+            <option value="$PROJECT_DIR$/halfarcdownlineupview" />
             <option value="$PROJECT_DIR$/halfarcdownrotview" />
             <option value="$PROJECT_DIR$/halfarcmidjoinview" />
             <option value="$PROJECT_DIR$/joinarctrirotview" />
