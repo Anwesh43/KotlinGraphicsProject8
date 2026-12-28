@@ -29,6 +29,7 @@
             <option value="$PROJECT_DIR$/bicircledropaltview" />
             <option value="$PROJECT_DIR$/biendarcdownview" />
             <option value="$PROJECT_DIR$/bilinebentjoinview" />
+            <option value="$PROJECT_DIR$/bilinedownjoinview" />
             <option value="$PROJECT_DIR$/bisectedtrilineleftview" />
             <option value="$PROJECT_DIR$/bowarrowdownleftview" />
             <option value="$PROJECT_DIR$/catchbentlinearcview" />
@@ -62,6 +63,7 @@
             <option value="$PROJECT_DIR$/linefromdownarcview" />
             <option value="$PROJECT_DIR$/linehalfmidrotview" />
             <option value="$PROJECT_DIR$/linejoinbentencloseview" />
+            <option value="$PROJECT_DIR$/linejoinconcarcview" />
             <option value="$PROJECT_DIR$/linemovesweepupview" />
             <option value="$PROJECT_DIR$/lineopenarcrightview" />
             <option value="$PROJECT_DIR$/lineopenbentrightview" />
