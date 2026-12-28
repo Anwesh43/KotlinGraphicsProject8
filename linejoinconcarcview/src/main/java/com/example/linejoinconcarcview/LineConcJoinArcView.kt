@@ -214,4 +214,12 @@ class LineConcJoinArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : LineConcJoinArcView {
+            val view : LineConcJoinArcView = LineConcJoinArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
