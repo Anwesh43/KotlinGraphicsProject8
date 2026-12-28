@@ -42,7 +42,7 @@ fun Canvas.drawLineConcJoinArc(scale : Float, w : Float, h : Float, paint : Pain
     }
     drawXY(w / 2, h / 2) {
         rotate(rot * dsc(2))
-        drawXY((w / 2) * dsc(4), 0f) {
+        drawXY(0f, -(w / 2) * dsc(4)) {
             drawLine(0f, 0f, 0f, -size * dsc(0), paint)
         }
         for (j in 0..1) {
