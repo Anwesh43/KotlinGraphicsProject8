@@ -189,4 +189,27 @@ class LineConcJoinArcView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : LineConcJoinArcView) {
+
+        private val animator : Animator = Animator(view)
+        private val lcja : LineConcJoinArc = LineConcJoinArc(0)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            lcja.draw(canvas, paint)
+            animator.animate {
+                lcja.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            lcja.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
