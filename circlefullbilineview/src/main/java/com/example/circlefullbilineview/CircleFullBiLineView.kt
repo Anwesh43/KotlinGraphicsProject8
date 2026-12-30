@@ -225,4 +225,12 @@ class CircleFullBiLineView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : CircleFullBiLineView {
+            val view : CircleFullBiLineView = CircleFullBiLineView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
