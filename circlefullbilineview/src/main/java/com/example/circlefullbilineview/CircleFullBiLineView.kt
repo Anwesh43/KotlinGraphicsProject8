@@ -56,7 +56,7 @@ fun Canvas.drawCircleFullBiLine(scale : Float, w : Float, h : Float, paint : Pai
                     false,
                     paint
                 )
-                drawXY(size, -size / 2 - (h - size / 2) * (1f - 2 * j) * (1 - dsc(2 * j + 1))) {
+                drawXY(size / 2, -(size * 0.5f + (h - size / 2) * (1 - dsc(2 * j + 1))) * (1f - 2 * j)) {
                     drawLine(0f, 0f, 0f, -size * 0.5f * (1f - 2 * j), paint)
                 }
             }
