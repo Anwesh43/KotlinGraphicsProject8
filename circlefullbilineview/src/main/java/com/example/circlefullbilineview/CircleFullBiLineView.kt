@@ -27,3 +27,49 @@ val rot : Float = 90f
 fun Int.inverse() : Float = 1f / this
 fun Float.maxScale(i : Int, n : Int) : Float = Math.max(0f, this - i * n.inverse())
 fun Float.divideScale(i : Int, n : Int) : Float = Math.min(n.inverse(), maxScale(i, n)) * n
+
+fun Canvas.drawXY(x : Float, y : Float, cb : () -> Unit) {
+    save()
+    translate(x, y)
+    cb()
+    restore()
+}
+
+fun Canvas.drawCircleFullBiLine(scale : Float, w : Float, h : Float, paint : Paint) {
+    val size : Float = Math.min(w, h) / sizeFactor
+    val dsc : (Int) -> Float = {
+        scale.divideScale(it, parts)
+    }
+    drawXY(w / 2, h / 2 + (h / 2) * dsc(5)) {
+        rotate(rot * dsc(4))
+        for (j in 0..1) {
+            drawXY(0f, 0f) {
+                drawArc(
+                    RectF(
+                        0f,
+                        -size / 2,
+                        size,
+                        size / 2
+                    ),
+                    180f * (1 - j),
+                    180f * dsc(2 * j),
+                    false,
+                    paint
+                )
+                drawXY(size, -size / 2 - (h - size / 2) * (1f - 2 * j) * (1 - dsc(2 * j + 1))) {
+                    drawLine(0f, 0f, 0f, -size * 0.5f * (1f - 2 * j), paint)
+                }
+            }
+        }
+    }
+}
+
+fun Canvas.drawCFBLNode(i : Int, scale : Float, paint : Paint) {
+    val w : Float = width.toFloat()
+    val h : Float = height.toFloat()
+    paint.color = colors[i].toColorInt()
+    paint.strokeCap = Paint.Cap.ROUND
+    paint.strokeWidth = Math.min(w, h) / strokeFactor
+    paint.style = Paint.Style.STROKE
+    drawCircleFullBiLine(scale, w, h, paint)
+}
