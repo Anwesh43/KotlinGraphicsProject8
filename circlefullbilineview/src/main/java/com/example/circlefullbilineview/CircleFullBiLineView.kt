@@ -200,4 +200,27 @@ class CircleFullBiLineView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : CircleFullBiLineView) {
+
+        private val animator : Animator = Animator(view)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        private val cfbl : CircleFullBiLine = CircleFullBiLine(0)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            cfbl.draw(canvas, paint)
+            animator.animate {
+                cfbl.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            cfbl.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
