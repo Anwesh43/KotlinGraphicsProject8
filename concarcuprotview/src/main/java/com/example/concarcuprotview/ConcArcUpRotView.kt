@@ -188,5 +188,28 @@ class ConcArcUpRotView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : ConcArcUpRotView) {
+
+        private val animator : Animator = Animator(view)
+        private val caur : ConcArcUpRot = ConcArcUpRot(0)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            caur.draw(canvas, paint)
+            animator.animate {
+                caur.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            caur.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
 
