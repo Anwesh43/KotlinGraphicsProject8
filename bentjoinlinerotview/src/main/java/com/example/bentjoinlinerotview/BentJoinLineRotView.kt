@@ -211,4 +211,12 @@ class BentJoinLineRotView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity : Activity) : BentJoinLineRotView {
+            val view : BentJoinLineRotView = BentJoinLineRotView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
