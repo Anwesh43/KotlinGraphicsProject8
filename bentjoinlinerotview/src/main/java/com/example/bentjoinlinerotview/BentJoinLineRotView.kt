@@ -186,4 +186,27 @@ class BentJoinLineRotView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : BentJoinLineRotView) {
+
+        private val animator : Animator = Animator(view)
+        private val bjlr : BentJoinLineRot = BentJoinLineRot(0)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            bjlr.draw(canvas, paint)
+            animator.animate {
+                bjlr.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            bjlr.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
