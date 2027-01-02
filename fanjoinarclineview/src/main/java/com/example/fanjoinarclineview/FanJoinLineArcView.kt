@@ -215,4 +215,12 @@ class FanJoinLineArcView(ctx : Context) : View(ctx) {
             }
         }
     }
+
+    companion object {
+        fun create(activity: Activity) : FanJoinLineArcView {
+            val view : FanJoinLineArcView = FanJoinLineArcView(activity)
+            activity.setContentView(view)
+            return view
+        }
+    }
 }
