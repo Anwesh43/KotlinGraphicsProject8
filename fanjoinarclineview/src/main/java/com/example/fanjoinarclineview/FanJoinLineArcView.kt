@@ -190,4 +190,27 @@ class FanJoinLineArcView(ctx : Context) : View(ctx) {
             curr.startUpdating(cb)
         }
     }
+
+    data class Renderer(var view : FanJoinLineArcView) {
+
+        private val animator : Animator = Animator(view)
+        private val fjla : FanJoinLineArc = FanJoinLineArc(0)
+        private val paint : Paint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+        fun render(canvas : Canvas) {
+            canvas.drawColor(backColor)
+            fjla.draw(canvas, paint)
+            animator.animate {
+                fjla.update {
+                    animator.stop()
+                }
+            }
+        }
+
+        fun handleTap() {
+            fjla.startUpdating {
+                animator.start()
+            }
+        }
+    }
 }
